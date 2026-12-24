@@ -1,0 +1,82 @@
+{
+  "agents": {
+    "ownership": "explicit",
+    "defaults": {
+      "sandbox": {
+        "mode": "all",
+        "backend": "openshell",
+        "scope": "agent",
+        "workspaceAccess": "none"
+      }
+    },
+    "entries": {
+      "coordinator": {
+        "model": "ollama/qwen3.5:4b",
+        "workspace": "__ZTF_ROOT__/runtime/workspaces/coordinator",
+        "agentDir": "__HOME__/.openclaw/agents/ztf-coordinator/agent",
+        "sandbox": {
+          "mode": "all",
+          "backend": "openshell",
+          "scope": "agent",
+          "workspaceAccess": "none"
+        }
+      },
+      "triager": {
+        "model": "ollama/qwen3.5:4b",
+        "workspace": "__ZTF_ROOT__/runtime/workspaces/triager",
+        "agentDir": "__HOME__/.openclaw/agents/ztf-triager/agent",
+        "sandbox": {
+          "mode": "all",
+          "backend": "openshell",
+          "scope": "agent",
+          "workspaceAccess": "none"
+        }
+      },
+      "builder": {
+        "model": "ollama/qwen3.5:4b",
+        "workspace": "__ZTF_ROOT__/runtime/workspaces/builder",
+        "agentDir": "__HOME__/.openclaw/agents/ztf-builder/agent",
+        "sandbox": {
+          "mode": "all",
+          "backend": "openshell",
+          "scope": "agent",
+          "workspaceAccess": "none"
+        }
+      },
+      "verifier": {
+        "model": "ollama/nemotron-3-nano:4b",
+        "workspace": "__ZTF_ROOT__/runtime/workspaces/verifier",
+        "agentDir": "__HOME__/.openclaw/agents/ztf-verifier/agent",
+        "sandbox": {
+          "mode": "all",
+          "backend": "openshell",
+          "scope": "agent",
+          "workspaceAccess": "none"
+        }
+      },
+      "gatekeeper": {
+        "model": "ollama/nemotron-3-nano:4b",
+        "workspace": "__ZTF_ROOT__/runtime/workspaces/gatekeeper",
+        "agentDir": "__HOME__/.openclaw/agents/ztf-gatekeeper/agent",
+        "sandbox": {
+          "mode": "all",
+          "backend": "openshell",
+          "scope": "agent",
+          "workspaceAccess": "none"
+        }
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "openshell": {
+        "enabled": true,
+        "config": {
+          "from": "local/ztf-sandbox:24.04",
+          "mode": "remote",
+          "command": "/usr/bin/openshell"
+        }
+      }
+    }
+  }
+}

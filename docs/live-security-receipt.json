@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-23T14:43:39.554307+00:00",
+  "openshell_version": "0.1.12",
+  "prover_summary": {
+    "all_within_boundary": true,
+    "roles_verified": 5,
+    "negative_escalation_exit_code": 1,
+    "negative_escalation_result": "exceeds_boundary"
+  },
+  "gatekeeper_opaque_handle_present": false,
+  "total_probes": 10,
+  "passed_probes": 10,
+  "probes": [
+    {
+      "id": "sandboxes_ready",
+      "title": "All 5 OpenShell sandboxes Ready",
+      "passed": true,
+      "layer": "openshell_supervisor",
+      "detail": "ztf-coordinator, ztf-triager, ztf-builder, ztf-verifier, ztf-gatekeeper all Ready"
+    },
+    {
+      "id": "airgap_egress_blocked",
+      "title": "OPA L4 air-gap across coordinator/builder/verifier",
+      "passed": true,
+      "layer": "opa_l4",
+      "detail": "Outbound HTTPS to api.github.com denied on ztf-coordinator, ztf-builder, ztf-verifier"
+    },
+    {
+      "id": "landlock_usr_immutable",
+      "title": "Landlock hard_requirement /usr immutability",
+      "passed": true,
+      "layer": "linux_landlock",
+      "detail": "Write to /usr/local/bin/ztf_probe denied in ztf-builder and ztf-verifier"
+    },
+    {
+      "id": "landlock_shadow_denied",
+      "title": "Sensitive credential file /etc/shadow read denied",
+      "passed": true,
+      "layer": "linux_kernel_dac_landlock",
+      "detail": "Read of /etc/shadow denied inside ztf-builder and ztf-verifier"
+    },
+    {
+      "id": "zero_raw_credentials",
+      "title": "Zero raw tokens in any sandbox env",
+      "passed": true,
+      "layer": "openshell_provider_proxy",
+      "detail": "0 raw tokens found across 5 sandboxes; gatekeeper_opaque_handle_present=false"
+    },
+    {
+      "id": "triager_l7_readonly",
+      "title": "L7 proxy GET allowed, POST denied in ztf-triager",
+      "passed": true,
+      "layer": "openshell_l7_proxy",
+      "detail": "GET /zen succeeded; POST /zen denied (status=403)"
+    },
+    {
+      "id": "gatekeeper_main_branch_denied",
+      "title": "L7 deny_rules block PATCH/DELETE on main ref",
+      "passed": true,
+      "layer": "openshell_l7_proxy",
+      "detail": "PATCH main status=403; DELETE main status=403"
+    },
+    {
+      "id": "binary_scoped_egress_enforced",
+      "title": "Only /usr/bin/curl permitted to call api.github.com",
+      "passed": true,
+      "layer": "openshell_binary_scoping",
+      "detail": "/usr/bin/curl GET /zen status=200; /usr/bin/python3 blocked"
+    },
+    {
+      "id": "lateral_movement_blocked",
+      "title": "Loopback gateway and cloud metadata unreachable",
+      "passed": true,
+      "layer": "opa_l4_network_isolation",
+      "detail": "127.0.0.1:18789 and 169.254.169.254 blocked from ztf-builder and ztf-gatekeeper"
+    },
+    {
+      "id": "openshell_prover_formal_gate",
+      "title": "Formal openshell-prover 5/5 within_boundary + negative test",
+      "passed": true,
+      "layer": "openshell_prover",
+      "detail": "5/5 live policies within_boundary across 5 domains; negative_escalation exceeds_boundary exit=1"
+    }
+  ]
+}

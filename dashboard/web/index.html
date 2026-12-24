@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<!--
+  Copyright 2026 Erwin R. Pasia (erwin@suosm.com) | SU.OSM Systems (suosm.com)
+
+  Licensed under the Apache License, Version 2.0 (the "License");
+  you may not use this file except in compliance with the License.
+  You may obtain a copy of the License at
+
+      http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing, software
+  distributed under the License is distributed on an "AS IS" BASIS,
+  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  See the License for the specific language governing permissions and
+  limitations under the License.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZTF-Claw | 5-Agent Zero-Trust Software Factory</title>
+<style>
+  :root {
+    --bg: #080d14;
+    --panel: #101826;
+    --panel-alt: #162234;
+    --border: #24344d;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --nv-green: #76b900;
+    --ok: #22c55e;
+    --deny: #f43f5e;
+    --cyan: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background: radial-gradient(circle at top right, #132338 0%, var(--bg) 52%);
+    color: var(--text);
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(8, 13, 20, 0.94);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+  header h1 { margin: 0; font-size: 1.15rem; }
+  header p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.8rem; }
+  .top-counters { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+  .pill {
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .pill-ok { color: #86efac; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.14); }
+  .pill-deny { color: #fda4af; border-color: rgba(244,63,94,0.5); background: rgba(244,63,94,0.16); }
+  .pill-prover { color: #d9f99d; border-color: rgba(118,185,0,0.55); background: rgba(118,185,0,0.15); }
+  .run-form {
+    margin: 0.9rem 1.5rem 0;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1.6fr 1fr 0.7fr auto;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  @media (max-width: 1100px) {
+    .run-form { grid-template-columns: 1fr; }
+  }
+  input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 0.45rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: #060a10;
+    color: var(--text);
+    font-size: 0.84rem;
+  }
+  label.chk { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--muted); }
+  button {
+    border: 1px solid var(--nv-green);
+    background: #1a3310;
+    color: #e4f8c0;
+    border-radius: 8px;
+    padding: 0.5rem 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: wait; }
+  .stages {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(140px, 1fr));
+    gap: 0.75rem;
+    padding: 0.9rem 1.5rem 0;
+  }
+  .stage-box {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.65rem 0.85rem;
+  }
+  .stage-box .k { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.06em; }
+  .stage-box .v { font-size: 0.88rem; font-weight: 700; margin-top: 0.2rem; }
+  .split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+  }
+  @media (max-width: 1024px) {
+    .split { grid-template-columns: 1fr; }
+    .stages { grid-template-columns: repeat(2, 1fr); }
+  }
+  .pane {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    min-height: 440px;
+  }
+  .pane h2 {
+    margin: 0;
+    font-size: 0.98rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.55rem;
+  }
+  .stream {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    max-height: 450px;
+    overflow-y: auto;
+  }
+  .ev-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    background: var(--panel-alt);
+  }
+  .ev-card.allow { border-left: 4px solid var(--ok); }
+  .ev-card.deny { border-left: 4px solid var(--deny); background: rgba(244,63,94,0.08); }
+  .ev-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.76rem; color: var(--muted); }
+  .ev-body { margin-top: 0.25rem; font-weight: 600; font-size: 0.84rem; word-break: break-word; }
+  details { margin-top: 0.35rem; }
+  summary { cursor: pointer; font-size: 0.74rem; color: var(--cyan); }
+  pre {
+    margin: 0.35rem 0 0;
+    background: #060a10;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.6rem;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    color: #cbd5e1;
+  }
+  .drawer {
+    margin: 0 1.5rem 1.5rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 1024px) { .drawer { grid-template-columns: 1fr; } }
+  .muted { color: var(--muted); font-size: 0.82rem; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>ZTF-Claw &mdash; 5-Agent On-Demand Zero-Trust Software Factory</h1>
+    <p>OpenClaw 2026.12.17 + NVIDIA OpenShell v0.1.12 (Landlock + OPA + L7 GitHub Proxy) + openshell-prover</p>
+  </div>
+  <div class="top-counters">
+    <span class="pill pill-ok" id="allowCount">Allowed: 0</span>
+    <span class="pill pill-deny" id="denyCount">Denied: 0</span>
+    <span class="pill pill-prover" id="proverPill">Prover (5/5): PENDING</span>
+  </div>
+</header>
+
+<form class="run-form" onsubmit="triggerOnDemandRun(event)">
+  <input id="repoInput" type="text" placeholder="Local Git repo path (e.g. /home/.../my-repo)" required>
+  <input id="taskInput" type="text" placeholder="Task description (or leave blank if GitHub issue set)">
+  <input id="ghRepoInput" type="text" placeholder="Optional GitHub owner/repo">
+  <input id="issueInput" type="number" placeholder="Issue #" min="1">
+  <div style="display:flex;gap:0.65rem;align-items:center;">
+    <label class="chk"><input id="publishChk" type="checkbox"> Publish PR</label>
+    <button id="runBtn" type="submit">Run On-Demand</button>
+  </div>
+</form>
+
+<section class="stages">
+  <div class="stage-box"><div class="k">1. Coordinator</div><div class="v" id="stCoord">READY</div></div>
+  <div class="stage-box"><div class="k">2. Triager (RO)</div><div class="v" id="stTriager">READY</div></div>
+  <div class="stage-box"><div class="k">3. Builder (Air-Gap)</div><div class="v" id="stBuilder">READY</div></div>
+  <div class="stage-box"><div class="k">4. Verifier (AST)</div><div class="v" id="stVerifier">READY</div></div>
+  <div class="stage-box"><div class="k">4b. Prover (5/5)</div><div class="v" id="stProver">READY</div></div>
+  <div class="stage-box"><div class="k">5. Gatekeeper</div><div class="v" id="stGatekeeper">READY</div></div>
+</section>
+
+<section class="split">
+  <div class="pane">
+    <h2>OpenClaw 5-Agent Swarm &amp; Patch Artifacts <span class="muted" id="runLabel">No run yet</span></h2>
+    <div id="swarmSummary" class="muted">Submit a real Git repository and task above to start.</div>
+    <div>
+      <strong class="muted">Candidate Diff (02_candidate.patch)</strong>
+      <pre id="diffBox">(waiting for builder patch)</pre>
+    </div>
+    <div>
+      <strong class="muted">Verification &amp; Release Bundle</strong>
+      <pre id="prBox">(waiting for verifier + gatekeeper)</pre>
+    </div>
+  </div>
+
+  <div class="pane">
+    <h2>Live NVIDIA OpenShell OCSF &amp; Airlock Security Stream <span class="muted" id="sseStatus">Connecting SSE...</span></h2>
+    <div class="stream" id="eventStream"></div>
+  </div>
+</section>
+
+<section class="drawer">
+  <div>
+    <strong>Formal Verification Receipt (5/5 openshell-prover)</strong>
+    <pre id="proverBox">(waiting for openshell-prover check)</pre>
+  </div>
+  <div>
+    <strong>Zero-Secret Env Audit (ztf-gatekeeper)</strong>
+    <pre id="envAuditBox">(waiting for gatekeeper env audit)</pre>
+  </div>
+</section>
+
+<script>
+const events = [];
+
+function esc(val) {
+  return String(val ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function isDeny(decision) {
+  return ['DENIED', 'EXCEEDS_BOUNDARY', 'FAIL', 'HALTED'].includes(String(decision));
+}
+
+function renderEvents() {
+  const allowN = events.filter(e => ['ALLOWED', 'PASS', 'WITHIN_BOUNDARY'].includes(e.decision)).length;
+  const denyN = events.filter(e => isDeny(e.decision)).length;
+  document.getElementById('allowCount').textContent = `Allowed: ${allowN}`;
+  document.getElementById('denyCount').textContent = `Denied: ${denyN}`;
+
+  const container = document.getElementById('eventStream');
+  container.innerHTML = [...events].reverse().map(ev => {
+    const cls = isDeny(ev.decision) ? 'deny' : 'allow';
+    return `
+      <div class="ev-card ${cls}">
+        <div class="ev-head">
+          <span><strong>${esc(ev.sandbox)}</strong> &middot; ${esc(ev.enforcement_layer)}</span>
+          <span>${esc(ev.decision)} &middot; ${esc(ev.category)}</span>
+        </div>
+        <div class="ev-body">${esc(ev.summary)}</div>
+        <details>
+          <summary>Inspect raw payload</summary>
+          <pre>${esc(JSON.stringify(ev.raw, null, 2))}</pre>
+        </details>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderState(state) {
+  document.getElementById('runLabel').textContent = state.run_id ? `Run: ${state.run_id}` : 'No run yet';
+  const a = state.artifacts || {};
+
+  if (a.coordinator_plan) {
+    document.getElementById('stCoord').textContent = a.coordinator_plan.branch_name || 'PLANNED';
+  }
+  if (a.triage_spec) {
+    document.getElementById('stTriager').textContent = `${(a.triage_spec.target_files || []).length} file(s)`;
+    document.getElementById('swarmSummary').textContent = a.triage_spec.summary || '';
+  }
+  if (a.candidate_patch) {
+    document.getElementById('stBuilder').textContent = 'PATCH EMITTED';
+    document.getElementById('diffBox').textContent = a.candidate_patch;
+  }
+  if (a.verification_report) {
+    document.getElementById('stVerifier').textContent = `${a.verification_report.verdict} (crit=${a.verification_report.critical_findings})`;
+  }
+  if (a.prover_receipt) {
+    const ok = Boolean(a.prover_receipt.all_within_boundary);
+    document.getElementById('stProver').textContent = ok ? '5/5 WITHIN' : 'VIOLATION';
+    document.getElementById('proverPill').textContent = ok ? 'Prover (5/5): WITHIN_BOUNDARY' : 'Prover: EXCEEDS_BOUNDARY';
+    document.getElementById('proverBox').textContent = JSON.stringify(a.prover_receipt, null, 2);
+  }
+  if (a.pr_receipt) {
+    document.getElementById('stGatekeeper').textContent = `PR #${a.pr_receipt.number || 'OPEN'}`;
+    document.getElementById('prBox').textContent = JSON.stringify({
+      verification: a.verification_report,
+      pull_request: a.pr_receipt,
+    }, null, 2);
+  } else if (a.release_bundle) {
+    document.getElementById('stGatekeeper').textContent = 'BUNDLE READY';
+    document.getElementById('prBox').textContent = JSON.stringify(a.release_bundle, null, 2);
+  }
+
+  document.getElementById('envAuditBox').textContent =
+    (a.gatekeeper_env_keys || '').trim() || '(0 raw secrets in ztf-gatekeeper env)';
+}
+
+async function refreshState() {
+  const resp = await fetch('/api/state');
+  const data = await resp.json();
+  renderState(data);
+  if (Array.isArray(data.events) && events.length === 0) {
+    events.push(...data.events);
+    renderEvents();
+  }
+}
+
+function connectSse() {
+  const es = new EventSource('/api/events/stream');
+  es.onopen = () => {
+    document.getElementById('sseStatus').textContent = 'Live SSE connected';
+  };
+  es.onmessage = (msg) => {
+    const payload = JSON.parse(msg.data);
+    if (payload.type === 'connected') return;
+    if (!events.some(e => e.id === payload.id)) {
+      events.push(payload);
+      renderEvents();
+    }
+    refreshState();
+  };
+  es.onerror = () => {
+    document.getElementById('sseStatus').textContent = 'Reconnecting SSE...';
+  };
+}
+
+async function triggerOnDemandRun(ev) {
+  ev.preventDefault();
+  const btn = document.getElementById('runBtn');
+  btn.disabled = true;
+  try {
+    const payload = {
+      repo: document.getElementById('repoInput').value.trim(),
+      task: document.getElementById('taskInput').value.trim(),
+      github_repo: document.getElementById('ghRepoInput').value.trim(),
+      issue: document.getElementById('issueInput').value.trim(),
+      publish_pr: document.getElementById('publishChk').checked,
+    };
+    const resp = await fetch('/api/runs/trigger', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const out = await resp.json();
+    if (!resp.ok) {
+      alert(out.error || 'Failed starting run');
+      return;
+    }
+    setTimeout(refreshState, 1500);
+  } finally {
+    setTimeout(() => { btn.disabled = false; }, 1500);
+  }
+}
+
+connectSse();
+refreshState();
+setInterval(refreshState, 2500);
+</script>
+</body>
+</html>

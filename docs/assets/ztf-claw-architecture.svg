@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090f1c"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="nv" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#76b900"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#76b900"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="660" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <rect x="28" y="20" width="1144" height="72" rx="12" fill="#111c33" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="20" width="6" height="72" rx="3" fill="url(#nv)"/>
+  <text x="52" y="50" fill="#f8fafc" font-size="22" font-weight="700">ZTF-Claw: 5-Agent On-Demand Zero-Trust Software Factory</text>
+  <text x="52" y="75" fill="#94a3b8" font-size="13">OpenClaw 2026.12.17 · NVIDIA OpenShell v0.1.12 (Landlock LSM + OPA L4 + L7 Proxy) · openshell-prover · OCSF v1.8.0</text>
+  <rect x="962" y="36" width="190" height="38" rx="8" fill="#16291a" stroke="#76b900" stroke-width="1.2"/>
+  <text x="1057" y="60" fill="#a3e635" font-size="13" font-weight="700" text-anchor="middle">ZERO MOCKUPS · 5/5 PROVEN</text>
+
+  <!-- Host Airlock Bar -->
+  <rect x="28" y="108" width="1144" height="58" rx="10" fill="#0d1a2d" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="48" y="133" fill="#38bdf8" font-size="14" font-weight="700">Host Airlock Orchestrator (orchestrator.py + SQLite WAL Ledger)</text>
+  <text x="48" y="153" fill="#cbd5e1" font-size="12">Sanitizes JSON &amp; branch names · Copies isolated repo snapshots · No shared writable sandbox mounts or inter-sandbox sockets</text>
+
+  <!-- Stage Arrows -->
+  <line x1="234" y1="315" x2="258" y2="315" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="464" y1="315" x2="488" y2="315" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="694" y1="315" x2="718" y2="315" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="924" y1="315" x2="948" y2="315" stroke="#76b900" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Sandbox 1: Coordinator -->
+  <rect x="28" y="186" width="206" height="270" rx="12" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <rect x="28" y="186" width="206" height="36" rx="12" fill="#1e293b"/>
+  <text x="131" y="209" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">1. ztf-coordinator</text>
+  <text x="44" y="244" fill="#38bdf8" font-size="12" font-weight="600">Model: qwen3.5:4b</text>
+  <text x="44" y="270" fill="#cbd5e1" font-size="12">• Classifies task mode</text>
+  <text x="44" y="290" fill="#cbd5e1" font-size="12">  (change vs analysis)</text>
+  <text x="44" y="314" fill="#cbd5e1" font-size="12">• Emits fix-* plan JSON</text>
+  <rect x="42" y="338" width="178" height="26" rx="6" fill="#2a151b" stroke="#f43f5e"/>
+  <text x="131" y="355" fill="#fda4af" font-size="11.5" font-weight="700" text-anchor="middle">OPA L4: AIR-GAPPED ({})</text>
+  <rect x="42" y="372" width="178" height="26" rx="6" fill="#172554" stroke="#60a5fa"/>
+  <text x="131" y="389" fill="#bfdbfe" font-size="11" text-anchor="middle">FS: /sandbox/out RW only</text>
+  <rect x="42" y="406" width="178" height="26" rx="6" fill="#14291b" stroke="#4ade80"/>
+  <text x="131" y="423" fill="#bbf7d0" font-size="11" text-anchor="middle">Secrets: ZERO</text>
+
+  <!-- Sandbox 2: Triager -->
+  <rect x="258" y="186" width="206" height="270" rx="12" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <rect x="258" y="186" width="206" height="36" rx="12" fill="#1e293b"/>
+  <text x="361" y="209" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">2. ztf-triager</text>
+  <text x="274" y="244" fill="#38bdf8" font-size="12" font-weight="600">Model: qwen3.5:4b</text>
+  <text x="274" y="270" fill="#cbd5e1" font-size="12">• Reads issue &amp; files</text>
+  <text x="274" y="290" fill="#cbd5e1" font-size="12">• Scopes 1-5 targets</text>
+  <text x="274" y="314" fill="#cbd5e1" font-size="12">• Flags injections</text>
+  <rect x="272" y="338" width="178" height="26" rx="6" fill="#2d200d" stroke="#f59e0b"/>
+  <text x="361" y="355" fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle">L7: GET /repos/** (POST 403)</text>
+  <rect x="272" y="372" width="178" height="26" rx="6" fill="#172554" stroke="#60a5fa"/>
+  <text x="361" y="389" fill="#bfdbfe" font-size="11" text-anchor="middle">FS: repo RO · out RW</text>
+  <rect x="272" y="406" width="178" height="26" rx="6" fill="#14291b" stroke="#4ade80"/>
+  <text x="361" y="423" fill="#bbf7d0" font-size="11" text-anchor="middle">Secrets: ZERO</text>
+
+  <!-- Sandbox 3: Builder -->
+  <rect x="488" y="186" width="206" height="270" rx="12" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <rect x="488" y="186" width="206" height="36" rx="12" fill="#1e293b"/>
+  <text x="591" y="209" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">3. ztf-builder</text>
+  <text x="504" y="244" fill="#38bdf8" font-size="12" font-weight="600">Model: qwen3.5:4b</text>
+  <text x="504" y="270" fill="#cbd5e1" font-size="12">• Edits isolated snapshot</text>
+  <text x="504" y="290" fill="#cbd5e1" font-size="12">• Runs real unit tests</text>
+  <text x="504" y="314" fill="#cbd5e1" font-size="12">• Emits candidate patch</text>
+  <rect x="502" y="338" width="178" height="26" rx="6" fill="#2a151b" stroke="#f43f5e"/>
+  <text x="591" y="355" fill="#fda4af" font-size="11.5" font-weight="700" text-anchor="middle">OPA L4: AIR-GAPPED ({})</text>
+  <rect x="502" y="372" width="178" height="26" rx="6" fill="#172554" stroke="#60a5fa"/>
+  <text x="591" y="389" fill="#bfdbfe" font-size="11" text-anchor="middle">Landlock: /sandbox/work RW</text>
+  <rect x="502" y="406" width="178" height="26" rx="6" fill="#14291b" stroke="#4ade80"/>
+  <text x="591" y="423" fill="#bbf7d0" font-size="11" text-anchor="middle">Secrets: ZERO (/etc/shadow denied)</text>
+
+  <!-- Sandbox 4: Verifier -->
+  <rect x="718" y="186" width="206" height="270" rx="12" fill="#111c33" stroke="#334155" stroke-width="1.5"/>
+  <rect x="718" y="186" width="206" height="36" rx="12" fill="#1e293b"/>
+  <text x="821" y="209" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="middle">4. ztf-verifier</text>
+  <text x="734" y="244" fill="#a3e635" font-size="12" font-weight="600">Model: nemotron-3-nano:4b</text>
+  <text x="734" y="270" fill="#cbd5e1" font-size="12">• Fresh snapshot + patch</text>
+  <text x="734" y="290" fill="#cbd5e1" font-size="12">• AST security taint scan</text>
+  <text x="734" y="314" fill="#cbd5e1" font-size="12">• Independent test suite</text>
+  <rect x="732" y="338" width="178" height="26" rx="6" fill="#2a151b" stroke="#f43f5e"/>
+  <text x="821" y="355" fill="#fda4af" font-size="11.5" font-weight="700" text-anchor="middle">OPA L4: AIR-GAPPED ({})</text>
+  <rect x="732" y="372" width="178" height="26" rx="6" fill="#172554" stroke="#60a5fa"/>
+  <text x="821" y="389" fill="#bfdbfe" font-size="11" text-anchor="middle">Landlock: /sandbox/verify_tmp</text>
+  <rect x="732" y="406" width="178" height="26" rx="6" fill="#14291b" stroke="#4ade80"/>
+  <text x="821" y="423" fill="#bbf7d0" font-size="11" text-anchor="middle">Secrets: ZERO (/usr RO)</text>
+
+  <!-- Sandbox 5: Gatekeeper -->
+  <rect x="948" y="186" width="224" height="270" rx="12" fill="#111c33" stroke="#76b900" stroke-width="1.8"/>
+  <rect x="948" y="186" width="224" height="36" rx="12" fill="#192c17"/>
+  <text x="1060" y="209" fill="#d9f99d" font-size="14" font-weight="700" text-anchor="middle">5. ztf-gatekeeper</text>
+  <text x="964" y="244" fill="#a3e635" font-size="12" font-weight="600">Model: nemotron-3-nano:4b</text>
+  <text x="964" y="270" fill="#cbd5e1" font-size="12">• Commits tree + fix-* ref</text>
+  <text x="964" y="290" fill="#cbd5e1" font-size="12">• Opens GitHub Pull Request</text>
+  <text x="964" y="314" fill="#cbd5e1" font-size="12">• Binary-scoped: /usr/bin/curl</text>
+  <rect x="962" y="338" width="196" height="26" rx="6" fill="#2d200d" stroke="#f59e0b"/>
+  <text x="1060" y="355" fill="#fde68a" font-size="11" font-weight="700" text-anchor="middle">L7: main/master PATCH/DEL 403</text>
+  <rect x="962" y="372" width="196" height="26" rx="6" fill="#172554" stroke="#60a5fa"/>
+  <text x="1060" y="389" fill="#bfdbfe" font-size="11" text-anchor="middle">FS: verified_artifacts RO only</text>
+  <rect x="962" y="406" width="196" height="26" rx="6" fill="#14291b" stroke="#76b900"/>
+  <text x="1060" y="423" fill="#bef264" font-size="10.5" font-weight="700" text-anchor="middle">Env: openshell:resolve:env:* ONLY</text>
+
+  <!-- Bottom Formal Verification & Outputs -->
+  <rect x="28" y="478" width="564" height="156" rx="12" fill="#111c33" stroke="#76b900" stroke-width="1.4"/>
+  <text x="48" y="506" fill="#a3e635" font-size="15" font-weight="700">Formal Boundary Verification Gate (openshell-prover)</text>
+  <text x="48" y="532" fill="#e2e8f0" font-size="12.5">• Exports live policy of every sandbox before gatekeeper executes</text>
+  <text x="48" y="555" fill="#e2e8f0" font-size="12.5">• Proves 5/5 within_boundary across filesystem, network_l4, network_rest, process, landlock</text>
+  <text x="48" y="578" fill="#e2e8f0" font-size="12.5">• Automated negative escalation counterexample proven (exceeds_boundary, exit 1)</text>
+  <text x="48" y="608" fill="#76b900" font-size="12" font-weight="700">10/10 Live Security Probes Verified · Binary-Scoped Egress (python3 blocked)</text>
+
+  <rect x="608" y="478" width="564" height="156" rx="12" fill="#111c33" stroke="#38bdf8" stroke-width="1.4"/>
+  <text x="628" y="506" fill="#38bdf8" font-size="15" font-weight="700">Real GitHub PR Output &amp; OCSF v1.8.0 Mission Control</text>
+  <text x="628" y="532" fill="#e2e8f0" font-size="12.5">• Live Published PR: erwinpasia/nz-ainapp-firewall-oss-sandbox#10 (2m11s run)</text>
+  <text x="628" y="555" fill="#e2e8f0" font-size="12.5">• Streams OpenShell OCSF class_uid 4001/4002 events via SSE at http://127.0.0.1:3100</text>
+  <text x="628" y="578" fill="#e2e8f0" font-size="12.5">• Dual-mode: supports both zero-mutation codebase analysis and verified PR creation</text>
+  <text x="628" y="608" fill="#38bdf8" font-size="12" font-weight="700">100% Local Ollama Inference on RTX A3000 6 GB · Zero Cloud API Dependencies</text>
+</svg>
