@@ -1,0 +1,13 @@
+{
+  "run_id": "ztf-20261222T112109Z-1c3a8f",
+  "repo_path": "/home/erwinrpasia/projects/nz-ainapp-firewall-oss-sandbox",
+  "github_repo": "erwinpasia/nz-ainapp-firewall-oss-sandbox",
+  "base_branch": "main",
+  "head_branch": "fix-ai-firewall-py-1c3a8f",
+  "title": "harden_ai_firewall_py_normalizer",
+  "body": "Applied mixed-try/except ImportError around unidecode import with stdlib unicodedata fallback, added visual_normalize() to apply NFKC normalization, strip BIDI and invisible control characters while mapping Cyrillic/Greek homoglyphs, and preserved Apache 2.0 header while removing top-level print() from normalize_text().",
+  "patch_sha256": "2d587fc90b3cb8b878c570473a1861073e442e16df26659ab16645e98db0f6fc",
+  "verification_verdict": "PASS",
+  "prover_all_within_boundary": true,
+  "publish_pr": true
+}

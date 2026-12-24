@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" width="1000" height="420" font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif">
+  <defs>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070d19"/>
+      <stop offset="55%" stop-color="#0c1526"/>
+      <stop offset="100%" stop-color="#111e33"/>
+    </linearGradient>
+    <linearGradient id="nv-grad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#76b900"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="accent-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#76b900"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1000" height="420" fill="url(#bg-grad)"/>
+
+  <!-- Subtle Grid Backdrop -->
+  <g stroke="#1e293b" stroke-width="1" opacity="0.45">
+    <line x1="0" y1="70" x2="1000" y2="70"/>
+    <line x1="0" y1="140" x2="1000" y2="140"/>
+    <line x1="0" y1="210" x2="1000" y2="210"/>
+    <line x1="0" y1="280" x2="1000" y2="280"/>
+    <line x1="0" y1="350" x2="1000" y2="350"/>
+    <line x1="200" y1="0" x2="200" y2="420"/>
+    <line x1="400" y1="0" x2="400" y2="420"/>
+    <line x1="600" y1="0" x2="600" y2="420"/>
+    <line x1="800" y1="0" x2="800" y2="420"/>
+  </g>
+
+  <!-- Outer Card -->
+  <rect x="28" y="24" width="944" height="372" rx="16" fill="#0b1324" fill-opacity="0.92" stroke="#1e293b" stroke-width="1.5"/>
+  <rect x="28" y="24" width="944" height="5" rx="3" fill="url(#accent-line)"/>
+
+  <!-- Top Badges -->
+  <rect x="56" y="48" width="236" height="28" rx="14" fill="#16291a" stroke="#76b900" stroke-width="1.2"/>
+  <text x="174" y="66" fill="#a3e635" font-size="12" font-weight="700" text-anchor="middle">NVIDIA OPENSHELL v0.1.12 + OPENCLAW</text>
+
+  <rect x="306" y="48" width="188" height="28" rx="14" fill="#0f2538" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="400" y="66" fill="#7dd3fc" font-size="12" font-weight="700" text-anchor="middle">OPENSHELL-PROVER: 5/5</text>
+
+  <rect x="508" y="48" width="212" height="28" rx="14" fill="#112922" stroke="#10b981" stroke-width="1.2"/>
+  <text x="614" y="66" fill="#6ee7b7" font-size="12" font-weight="700" text-anchor="middle">10/10 LIVE SECURITY PROBES</text>
+
+  <rect x="734" y="48" width="210" height="28" rx="14" fill="#1e2436" stroke="#94a3b8" stroke-width="1"/>
+  <text x="839" y="66" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">ZERO MOCKUPS · LOCAL 4B</text>
+
+  <!-- Main Title -->
+  <text x="56" y="128" fill="#f8fafc" font-size="44" font-weight="800" letter-spacing="-0.8">ZTF-Claw</text>
+  <text x="278" y="128" fill="#76b900" font-size="28" font-weight="700">5-Agent Zero-Trust Software Factory</text>
+
+  <!-- Subtitle -->
+  <text x="56" y="160" fill="#cbd5e1" font-size="16">Five non-overlapping OpenShell sandboxes · Kernel Landlock LSM · OPA L4/L7 Proxy · Opaque Proxy Secrets</text>
+
+  <!-- 5 Sandbox Pills -->
+  <g font-size="13" font-weight="700">
+    <rect x="56" y="192" width="166" height="68" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.3"/>
+    <text x="139" y="217" fill="#f8fafc" text-anchor="middle">1. ztf-coordinator</text>
+    <text x="139" y="241" fill="#fda4af" font-size="11.5" font-weight="600" text-anchor="middle">Air-Gapped · Plan Mode</text>
+
+    <rect x="236" y="192" width="166" height="68" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.3"/>
+    <text x="319" y="217" fill="#f8fafc" text-anchor="middle">2. ztf-triager</text>
+    <text x="319" y="241" fill="#fde68a" font-size="11.5" font-weight="600" text-anchor="middle">L7 GET Only (POST 403)</text>
+
+    <rect x="416" y="192" width="166" height="68" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.3"/>
+    <text x="499" y="217" fill="#f8fafc" text-anchor="middle">3. ztf-builder</text>
+    <text x="499" y="241" fill="#fda4af" font-size="11.5" font-weight="600" text-anchor="middle">Air-Gapped · /sandbox/work</text>
+
+    <rect x="596" y="192" width="166" height="68" rx="10" fill="#111c33" stroke="#334155" stroke-width="1.3"/>
+    <text x="679" y="217" fill="#f8fafc" text-anchor="middle">4. ztf-verifier</text>
+    <text x="679" y="241" fill="#a3e635" font-size="11.5" font-weight="600" text-anchor="middle">Air-Gapped · AST + Tests</text>
+
+    <rect x="776" y="192" width="168" height="68" rx="10" fill="#111c33" stroke="#76b900" stroke-width="1.6"/>
+    <text x="860" y="217" fill="#d9f99d" text-anchor="middle">5. ztf-gatekeeper</text>
+    <text x="860" y="241" fill="#bef264" font-size="11.5" font-weight="600" text-anchor="middle">curl Only · main/master 403</text>
+  </g>
+
+  <!-- Bottom 3 Proof Cards -->
+  <rect x="56" y="284" width="286" height="86" rx="10" fill="#0f1b2e" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="74" y="310" fill="#38bdf8" font-size="13" font-weight="700">ZERO-SECRET GITHUB PR #10</text>
+  <text x="74" y="332" fill="#e2e8f0" font-size="12.5">Real commit + PR in 2m11s via proxy handle</text>
+  <text x="74" y="352" fill="#94a3b8" font-size="11.5">GITHUB_TOKEN=openshell:resolve:env:*</text>
+
+  <rect x="357" y="284" width="286" height="86" rx="10" fill="#0f1b2e" stroke="#76b900" stroke-width="1.2"/>
+  <text x="375" y="310" fill="#a3e635" font-size="13" font-weight="700">FORMAL BOUNDARY PROOF</text>
+  <text x="375" y="332" fill="#e2e8f0" font-size="12.5">5/5 within_boundary across 5 domains</text>
+  <text x="375" y="352" fill="#94a3b8" font-size="11.5">Negative escalation caught (exit 1)</text>
+
+  <rect x="658" y="284" width="286" height="86" rx="10" fill="#0f1b2e" stroke="#10b981" stroke-width="1.2"/>
+  <text x="676" y="310" fill="#6ee7b7" font-size="13" font-weight="700">100% LOCAL SOVEREIGN STACK</text>
+  <text x="676" y="332" fill="#e2e8f0" font-size="12.5">Ollama qwen3.5:4b + NVIDIA nemotron-3-nano</text>
+  <text x="676" y="352" fill="#94a3b8" font-size="11.5">OCSF v1.8.0 Mission Control · Apache 2.0</text>
+</svg>

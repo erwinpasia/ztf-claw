@@ -1,0 +1,121 @@
+{
+  "checked_at": "2026-12-22T11:22:57.368876+00:00",
+  "all_within_boundary": true,
+  "roles": {
+    "coordinator": {
+      "schema_version": 1,
+      "prover_version": "0.1.12",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "within_boundary",
+      "exit_code": 0,
+      "inputs": {
+        "candidate": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/runtime/artifacts/ztf-20261222T112109Z-1c3a8f/effective_policies/coordinator.effective.yaml",
+        "boundary": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/policies/boundaries/coordinator.boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": null,
+      "reason": null
+    },
+    "triager": {
+      "schema_version": 1,
+      "prover_version": "0.1.12",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "within_boundary",
+      "exit_code": 0,
+      "inputs": {
+        "candidate": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/runtime/artifacts/ztf-20261222T112109Z-1c3a8f/effective_policies/triager.effective.yaml",
+        "boundary": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/policies/boundaries/triager.boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": null,
+      "reason": null
+    },
+    "builder": {
+      "schema_version": 1,
+      "prover_version": "0.1.12",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "within_boundary",
+      "exit_code": 0,
+      "inputs": {
+        "candidate": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/runtime/artifacts/ztf-20261222T112109Z-1c3a8f/effective_policies/builder.effective.yaml",
+        "boundary": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/policies/boundaries/builder.boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": null,
+      "reason": null
+    },
+    "verifier": {
+      "schema_version": 1,
+      "prover_version": "0.1.12",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "within_boundary",
+      "exit_code": 0,
+      "inputs": {
+        "candidate": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/runtime/artifacts/ztf-20261222T112109Z-1c3a8f/effective_policies/verifier.effective.yaml",
+        "boundary": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/policies/boundaries/verifier.boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": null,
+      "reason": null
+    },
+    "gatekeeper": {
+      "schema_version": 1,
+      "prover_version": "0.1.12",
+      "check": "boundary",
+      "coverage": {
+        "domains": [
+          "filesystem",
+          "network_l4",
+          "network_rest",
+          "process",
+          "landlock"
+        ]
+      },
+      "result": "within_boundary",
+      "exit_code": 0,
+      "inputs": {
+        "candidate": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/runtime/artifacts/ztf-20261222T112109Z-1c3a8f/effective_policies/gatekeeper.effective.yaml",
+        "boundary": "/home/erwinrpasia/projects/claw-sandbox/ztf-claw/policies/boundaries/gatekeeper.boundary.yaml"
+      },
+      "counterexample": null,
+      "reason_code": null,
+      "reason": null
+    }
+  }
+}
