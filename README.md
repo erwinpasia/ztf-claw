@@ -106,7 +106,7 @@ make dashboard
 
 ## Model, Tooling & Pre-Existing Disclosures
 
-* **Local LLMs (Ollama on RTX A3000 6 GB):** `ollama/qwen3.5:4b` (`coordinator`, `triager`, `builder`) and **`ollama/nemotron-3-nano:4b`** (`verifier`, `gatekeeper`).
+* **Local LLMs (Ollama):** `ollama/qwen3.5:4b` (`coordinator`, `triager`, `builder`) and **`ollama/nemotron-3-nano:4b`** (`verifier`, `gatekeeper`).
 * **Agent & Sandbox Runtimes:** OpenClaw `2026.12.17` (`@openclaw/openshell-sandbox`), NVIDIA OpenShell `v0.1.12` (`openshell`, `openshell-gateway`, `openshell-prover`), Docker `29.5.2`, Python `3.12`, Node `22.23.4` (`--experimental-strip-types`), GitHub REST API (`api.github.com`).
 * **Pre-Existing Host Environment:** Ubuntu `24.04.4 LTS` (`6.17.0-1030-oem`) with Linux Landlock LSM enabled; zero API tokens, SSH keys, or personal data stored in this repository.
 * **Author & License:** Copyright 2026 Erwin R. Pasia (`erwin@suosm.com`) | SU.OSM Systems (`suosm.com`) — [Apache License 2.0](LICENSE)
