@@ -1,4 +1,4 @@
-# ZTF-Claw: 5-Agent On-Demand Zero-Trust Software Factory
+# ZTF-Claw: Software Factory with 5-Agents on OpenClaw + NVIDIA OpenShell Sandbox
 
 [![ZTF-Claw Verification CI](.github/workflows/ci.yml)](.github/workflows/ci.yml)
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
